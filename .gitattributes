@@ -1,0 +1,2 @@
+# เก็บไฟล์ข้อความเป็น LF ใน repo เสมอ (กันปัญหา CRLF บน Windows)
+* text=auto eol=lf

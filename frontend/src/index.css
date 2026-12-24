@@ -1,0 +1,47 @@
+/* Tailwind CSS 4: ตั้งค่าใน CSS ได้เลย ไม่ต้องมี tailwind.config.js */
+@import 'tailwindcss';
+
+/* DaisyUI 5: เปิดใช้ธีมสว่าง (ค่าเริ่มต้น) และธีมมืด (เมื่อระบบของผู้ใช้เป็นโหมดมืด) */
+@plugin 'daisyui' {
+  themes:
+    light --default,
+    dark --prefersdark;
+}
+
+/* ฟอนต์ไทยอ่านง่าย (โหลดจาก Google Fonts ใน index.html) ถ้าโหลดไม่ได้จะใช้ฟอนต์ระบบแทน */
+@theme {
+  --font-sans: 'Noto Sans Thai', 'Sarabun', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ตัวอักษรใหญ่ขึ้นเล็กน้อย (ทุกขนาดใน Tailwind อิงจาก rem นี้) และบรรทัดห่างขึ้นให้ภาษาไทยอ่านง่าย */
+html {
+  font-size: 17px;
+}
+body {
+  line-height: 1.6;
+}
+
+/* สีหลักน้ำเงินสด ขอบมนมากขึ้น ดูเป็นมิตรกว่าค่าเริ่มต้น */
+:root[data-theme='light'] {
+  --color-primary: oklch(52% 0.2 258);
+  --color-primary-content: oklch(98% 0.01 258);
+  --color-base-200: oklch(97% 0.008 250);
+  --color-base-300: oklch(92% 0.012 250);
+  --radius-box: 0.9rem;
+  --radius-field: 0.6rem;
+}
+:root[data-theme='dark'] {
+  --color-primary: oklch(70% 0.16 258);
+  --color-primary-content: oklch(20% 0.04 258);
+  --radius-box: 0.9rem;
+  --radius-field: 0.6rem;
+}
+
+/* ปุ่ม/ช่องกรอกสูงขึ้นนิดหน่อย กดง่ายบนมือถือ */
+.btn:not(.btn-xs):not(.btn-sm) {
+  min-height: 2.75rem;
+}
+.input,
+.select {
+  min-height: 2.75rem;
+}
