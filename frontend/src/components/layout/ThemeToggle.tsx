@@ -6,7 +6,7 @@ type Theme = 'light' | 'dark';
 function currentTheme(): Theme {
   const saved = localStorage.getItem('theme');
   if (saved === 'light' || saved === 'dark') return saved;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  return 'dark';
 }
 
 /** สลับธีมสว่าง/มืด: DaisyUI เปลี่ยนสีทั้งหน้าจาก attribute data-theme ที่ <html> */
